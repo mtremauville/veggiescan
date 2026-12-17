@@ -47,3 +47,31 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 end
+
+gem "vite_rails", ">= 3.11"
+
+gem "devise", ">= 5.0"
+gem "omniauth-google-oauth2", ">= 1.2"
+gem "omniauth-rails_csrf_protection", ">= 2.0"
+
+gem "sidekiq", ">= 8.1"
+gem "sidekiq-cron", ">= 2.4"
+gem "redis", ">= 6.1"
+
+gem "faraday", ">= 2.16"
+gem "pundit", ">= 2.5"
+gem "rack-attack", ">= 6.8"
+
+gem "rspec-rails", ">= 8.1", groups: [ :development, :test ]
+gem "factory_bot_rails", ">= 6.5", groups: [ :development, :test ]
+gem "faker", ">= 3.8", groups: [ :development, :test ]
+gem "dotenv-rails", ">= 3.2", groups: [ :development, :test ]
+
+gem "shoulda-matchers", ">= 8.0", group: :test
+gem "capybara", ">= 3.40", group: :test
+gem "selenium-webdriver", ">= 4.55", group: :test
+gem "webmock", ">= 5.1", group: :test
+gem "vcr", ">= 6.4", group: :test
+gem "simplecov", ">= 1.3", group: :test
+
+gem "annotaterb", ">= 4.26", group: :development

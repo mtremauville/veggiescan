@@ -1,0 +1,19 @@
+/* fichier : app/frontend/entrypoints/application.css
+   Thème sombre. Couleurs provisoires, à remplacer par celles de la maquette (VS-05). */
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #0d1a13;
+  --color-surface-raised: #14261c;
+  --color-ink: #eaf5ee;
+  --color-brand: #3ddc84;
+  --color-verdict-vegan: #3ddc84;
+  --color-verdict-non-vegan: #ff5d5d;
+  --color-verdict-uncertain: #ffb020;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
