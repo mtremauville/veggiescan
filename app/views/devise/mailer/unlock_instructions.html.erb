@@ -1,0 +1,7 @@
+<p>Bonjour <%= @resource.first_name.presence || @resource.email %>,</p>
+
+<p>Ton compte VeggieScan a été verrouillé après plusieurs tentatives de connexion échouées. Pour le débloquer, clique ci-dessous.</p>
+
+<p><%= link_to "Débloquer mon compte", user_unlock_url(unlock_token: @token) %></p>
+
+<p>Si ce n'était pas toi, change ton mot de passe dès que possible.</p>

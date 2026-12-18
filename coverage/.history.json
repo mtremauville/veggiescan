@@ -582,6 +582,180 @@
             "branch": 0.0
           }
         }
+      },
+      {
+        "created_at": "2026-12-18T00:27:11Z",
+        "branch": "feature/auth",
+        "commit": "884afd4ac97f2415babf162ace9025e69f293b3a",
+        "totals": {
+          "line": 43.37,
+          "branch": 0.0
+        },
+        "groups": {
+          "Controllers": {
+            "line": 37.03,
+            "branch": 0.0
+          },
+          "Helpers": {
+            "line": 100.0,
+            "branch": 100.0
+          },
+          "Jobs": {
+            "line": 0.0,
+            "branch": 100.0
+          },
+          "Mailers": {
+            "line": 0.0,
+            "branch": 100.0
+          },
+          "Models": {
+            "line": 62.5,
+            "branch": 0.0
+          }
+        },
+        "files": {
+          "app/controllers/api/guests_controller.rb": {
+            "line": 100.0,
+            "branch": 100.0
+          },
+          "app/controllers/application_controller.rb": {
+            "line": 100.0,
+            "branch": 100.0
+          },
+          "app/controllers/concerns/auth_json.rb": {
+            "line": 85.71,
+            "branch": 100.0
+          },
+          "app/controllers/pages_controller.rb": {
+            "line": 0.0,
+            "branch": 100.0
+          },
+          "app/controllers/users/omniauth_callbacks_controller.rb": {
+            "line": 0.0,
+            "branch": 0.0
+          },
+          "app/controllers/users/passwords_controller.rb": {
+            "line": 0.0,
+            "branch": 0.0
+          },
+          "app/controllers/users/registrations_controller.rb": {
+            "line": 0.0,
+            "branch": 0.0
+          },
+          "app/controllers/users/sessions_controller.rb": {
+            "line": 71.42,
+            "branch": 100.0
+          },
+          "app/helpers/application_helper.rb": {
+            "line": 100.0,
+            "branch": 100.0
+          },
+          "app/jobs/application_job.rb": {
+            "line": 0.0,
+            "branch": 100.0
+          },
+          "app/mailers/application_mailer.rb": {
+            "line": 0.0,
+            "branch": 100.0
+          },
+          "app/models/application_record.rb": {
+            "line": 100.0,
+            "branch": 100.0
+          },
+          "app/models/user.rb": {
+            "line": 59.09,
+            "branch": 0.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-12-18T00:27:51Z",
+        "branch": "feature/auth",
+        "commit": "884afd4ac97f2415babf162ace9025e69f293b3a",
+        "totals": {
+          "line": 29.54,
+          "branch": 14.28
+        },
+        "groups": {
+          "Controllers": {
+            "line": 22.03,
+            "branch": 25.0
+          },
+          "Helpers": {
+            "line": 100.0,
+            "branch": 100.0
+          },
+          "Jobs": {
+            "line": 0.0,
+            "branch": 100.0
+          },
+          "Mailers": {
+            "line": 0.0,
+            "branch": 100.0
+          },
+          "Models": {
+            "line": 50.0,
+            "branch": 0.0
+          }
+        },
+        "files": {
+          "app/controllers/api/guests_controller.rb": {
+            "line": 0.0,
+            "branch": 100.0
+          },
+          "app/controllers/application_controller.rb": {
+            "line": 100.0,
+            "branch": 100.0
+          },
+          "app/controllers/concerns/auth_json.rb": {
+            "line": 71.42,
+            "branch": 100.0
+          },
+          "app/controllers/pages_controller.rb": {
+            "line": 0.0,
+            "branch": 100.0
+          },
+          "app/controllers/users/omniauth_callbacks_controller.rb": {
+            "line": 0.0,
+            "branch": 0.0
+          },
+          "app/controllers/users/passwords_controller.rb": {
+            "line": 0.0,
+            "branch": 0.0
+          },
+          "app/controllers/users/registrations_controller.rb": {
+            "line": 0.0,
+            "branch": 0.0
+          },
+          "app/controllers/users/sessions_controller.rb": {
+            "line": 0.0,
+            "branch": 100.0
+          },
+          "app/controllers/users/unlocks_controller.rb": {
+            "line": 100.0,
+            "branch": 100.0
+          },
+          "app/helpers/application_helper.rb": {
+            "line": 100.0,
+            "branch": 100.0
+          },
+          "app/jobs/application_job.rb": {
+            "line": 0.0,
+            "branch": 100.0
+          },
+          "app/mailers/application_mailer.rb": {
+            "line": 0.0,
+            "branch": 100.0
+          },
+          "app/models/application_record.rb": {
+            "line": 100.0,
+            "branch": 100.0
+          },
+          "app/models/user.rb": {
+            "line": 45.45,
+            "branch": 0.0
+          }
+        }
       }
     ]
   }
