@@ -1,15 +1,26 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+  # API d'authentification (JSON), sous /api/users
+  devise_for :users,
+             path: "api/users",
+             controllers: {
+               registrations: "users/registrations",
+               sessions: "users/sessions",
+               passwords: "users/passwords",
+               unlocks: "users/unlocks",
+               omniauth_callbacks: "users/omniauth_callbacks"
+             }
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  namespace :api do
+    resource :guest, only: :create
+  end
+
   root "pages#home"
+
+  # Pages React : le routeur du navigateur prend le relais après le chargement
+  get "connexion", to: "pages#home", as: :sign_in_page
+  get "inscription", to: "pages#home", as: :sign_up_page
+  get "mot-de-passe/oublie", to: "pages#home", as: :forgot_password_page
+  get "mot-de-passe/nouveau", to: "pages#home", as: :reset_password_page
 end

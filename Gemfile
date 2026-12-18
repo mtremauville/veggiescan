@@ -75,3 +75,8 @@ gem "vcr", ">= 6.4", group: :test
 gem "simplecov", ">= 1.3", group: :test
 
 gem "annotaterb", ">= 4.26", group: :development
+
+gem "rails-i18n", ">= 8.1"
+gem "devise-i18n", ">= 1.16"
+
+gem "letter_opener", ">= 1.10", group: :development
