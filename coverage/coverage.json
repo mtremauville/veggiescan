@@ -8,9 +8,9 @@
       "RSpec"
     ],
     "project_name": "Veggiescan",
-    "timestamp": "2026-12-18T01:17:00.328+01:00",
+    "timestamp": "2026-12-18T01:18:06.449+01:00",
     "root": "/Users/tremic/Desktop/projets/code/veggiescan",
-    "commit": "4a0c62960e61d6cf0f4d39bd60d4899664ad8100",
+    "commit": "e78a64502e307f5eca7e482f6ac3374f93a188b5",
     "primary_coverage": "line",
     "line_coverage": true,
     "branch_coverage": true,
@@ -18,19 +18,19 @@
   },
   "total": {
     "lines": {
-      "covered": 53,
-      "missed": 4,
-      "omitted": 54,
-      "total": 57,
-      "percent": 92.98245614035088,
-      "strength": 2.0350877192982457
+      "covered": 33,
+      "missed": 35,
+      "omitted": 65,
+      "total": 68,
+      "percent": 48.529411764705884,
+      "strength": 0.8235294117647058
     },
     "branches": {
-      "covered": 8,
-      "missed": 0,
-      "total": 8,
-      "percent": 100.0,
-      "strength": 2.125
+      "covered": 2,
+      "missed": 8,
+      "total": 10,
+      "percent": 20.0,
+      "strength": 0.5
     }
   },
   "coverage": {
@@ -89,7 +89,7 @@
         null,
         1,
         1,
-        4,
+        0,
         null,
         null,
         1,
@@ -97,9 +97,9 @@
         null,
         null
       ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 7,
-      "missed_lines": 0,
+      "lines_covered_percent": 85.71428571428571,
+      "covered_lines": 6,
+      "missed_lines": 1,
       "omitted_lines": 8,
       "total_lines": 7,
       "branches": [],
@@ -116,14 +116,14 @@
         "end"
       ],
       "lines": [
-        1,
-        1,
+        0,
+        0,
         null,
         null
       ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 2,
-      "missed_lines": 0,
+      "lines_covered_percent": 0.0,
+      "covered_lines": 0,
+      "missed_lines": 2,
       "omitted_lines": 2,
       "total_lines": 2,
       "branches": [],
@@ -131,6 +131,83 @@
       "covered_branches": 0,
       "missed_branches": 0,
       "total_branches": 0
+    },
+    "app/controllers/users/passwords_controller.rb": {
+      "source": [
+        "module Users",
+        "  class PasswordsController < Devise::PasswordsController",
+        "    NEUTRAL_MESSAGE = \"Si un compte existe pour cette adresse, un e-mail vient d'être envoyé. \" \\",
+        "                      \"Le lien est valable 2 heures.\".freeze",
+        "",
+        "    # Même réponse que l'adresse existe ou non : on ne révèle rien",
+        "    def create",
+        "      resource_class.send_reset_password_instructions(resource_params)",
+        "      render json: { message: NEUTRAL_MESSAGE }",
+        "    end",
+        "",
+        "    def update",
+        "      self.resource = resource_class.reset_password_by_token(resource_params)",
+        "",
+        "      if resource.errors.empty?",
+        "        render json: { message: \"Mot de passe mis à jour. Tu peux te connecter.\" }",
+        "      else",
+        "        render_errors(resource)",
+        "      end",
+        "    end",
+        "  end",
+        "end"
+      ],
+      "lines": [
+        1,
+        1,
+        1,
+        null,
+        null,
+        null,
+        1,
+        3,
+        3,
+        null,
+        null,
+        1,
+        5,
+        null,
+        5,
+        2,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 11,
+      "missed_lines": 0,
+      "omitted_lines": 11,
+      "total_lines": 11,
+      "branches": [
+        {
+          "type": "then",
+          "start_line": 16,
+          "end_line": 16,
+          "coverage": 2,
+          "inline": false,
+          "report_line": 15
+        },
+        {
+          "type": "else",
+          "start_line": 18,
+          "end_line": 18,
+          "coverage": 3,
+          "inline": false,
+          "report_line": 17
+        }
+      ],
+      "branches_covered_percent": 100.0,
+      "covered_branches": 2,
+      "missed_branches": 0,
+      "total_branches": 2
     },
     "app/controllers/users/registrations_controller.rb": {
       "source": [
@@ -153,27 +230,27 @@
         "end"
       ],
       "lines": [
-        1,
-        1,
-        1,
-        1,
-        5,
+        0,
+        0,
+        0,
+        0,
+        0,
         null,
         null,
         null,
-        1,
-        5,
-        2,
+        0,
+        0,
+        0,
         null,
-        3,
+        0,
         null,
         null,
         null,
         null
       ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 9,
-      "missed_lines": 0,
+      "lines_covered_percent": 0.0,
+      "covered_lines": 0,
+      "missed_lines": 9,
       "omitted_lines": 8,
       "total_lines": 9,
       "branches": [
@@ -181,7 +258,7 @@
           "type": "then",
           "start_line": 11,
           "end_line": 11,
-          "coverage": 2,
+          "coverage": 0,
           "inline": false,
           "report_line": 10
         },
@@ -189,14 +266,14 @@
           "type": "else",
           "start_line": 13,
           "end_line": 13,
-          "coverage": 3,
+          "coverage": 0,
           "inline": false,
           "report_line": 12
         }
       ],
-      "branches_covered_percent": 100.0,
-      "covered_branches": 2,
-      "missed_branches": 0,
+      "branches_covered_percent": 0.0,
+      "covered_branches": 0,
+      "missed_branches": 2,
       "total_branches": 2
     },
     "app/controllers/users/sessions_controller.rb": {
@@ -216,23 +293,23 @@
         "end"
       ],
       "lines": [
-        1,
-        1,
-        1,
-        1,
-        2,
+        0,
+        0,
+        0,
+        0,
+        0,
         null,
         null,
         null,
-        1,
-        1,
+        0,
+        0,
         null,
         null,
         null
       ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 7,
-      "missed_lines": 0,
+      "lines_covered_percent": 0.0,
+      "covered_lines": 0,
+      "missed_lines": 7,
       "omitted_lines": 6,
       "total_lines": 7,
       "branches": [],
@@ -392,39 +469,39 @@
         null,
         1,
         1,
-        16,
+        7,
         null,
         null,
         1,
-        5,
-        5,
-        4,
+        0,
+        0,
+        0,
         null,
-        3,
-        3,
-        3,
-        2,
+        0,
+        0,
+        0,
+        0,
         null,
-        3,
-        3,
-        null,
-        null,
-        null,
-        1,
-        3,
-        1,
-        null,
+        0,
+        0,
         null,
         null,
         null,
         1,
-        8,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        1,
+        0,
         null,
         null
       ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 22,
-      "missed_lines": 0,
+      "lines_covered_percent": 45.45454545454545,
+      "covered_lines": 10,
+      "missed_lines": 12,
       "omitted_lines": 18,
       "total_lines": 22,
       "branches": [
@@ -432,7 +509,7 @@
           "type": "then",
           "start_line": 17,
           "end_line": 17,
-          "coverage": 1,
+          "coverage": 0,
           "inline": true,
           "report_line": 17
         },
@@ -440,7 +517,7 @@
           "type": "else",
           "start_line": 17,
           "end_line": 17,
-          "coverage": 4,
+          "coverage": 0,
           "inline": true,
           "report_line": 17
         },
@@ -448,7 +525,7 @@
           "type": "else",
           "start_line": 18,
           "end_line": 18,
-          "coverage": 3,
+          "coverage": 0,
           "inline": true,
           "report_line": 18
         },
@@ -456,7 +533,7 @@
           "type": "then",
           "start_line": 18,
           "end_line": 18,
-          "coverage": 1,
+          "coverage": 0,
           "inline": true,
           "report_line": 18
         },
@@ -464,7 +541,7 @@
           "type": "then",
           "start_line": 23,
           "end_line": 23,
-          "coverage": 2,
+          "coverage": 0,
           "inline": false,
           "report_line": 22
         },
@@ -472,38 +549,39 @@
           "type": "else",
           "start_line": 22,
           "end_line": 24,
-          "coverage": 1,
+          "coverage": 0,
           "inline": true,
           "report_line": 22
         }
       ],
-      "branches_covered_percent": 100.0,
-      "covered_branches": 6,
-      "missed_branches": 0,
+      "branches_covered_percent": 0.0,
+      "covered_branches": 0,
+      "missed_branches": 6,
       "total_branches": 6
     }
   },
   "groups": {
     "Controllers": {
       "lines": {
-        "covered": 28,
-        "missed": 0,
-        "omitted": 27,
-        "total": 28,
-        "percent": 100.0,
-        "strength": 1.6071428571428572
+        "covered": 20,
+        "missed": 19,
+        "omitted": 38,
+        "total": 39,
+        "percent": 51.282051282051285,
+        "strength": 0.9487179487179487
       },
       "branches": {
         "covered": 2,
-        "missed": 0,
-        "total": 2,
-        "percent": 100.0,
-        "strength": 2.5
+        "missed": 2,
+        "total": 4,
+        "percent": 50.0,
+        "strength": 1.25
       },
       "files": [
         "app/controllers/application_controller.rb",
         "app/controllers/concerns/auth_json.rb",
         "app/controllers/pages_controller.rb",
+        "app/controllers/users/passwords_controller.rb",
         "app/controllers/users/registrations_controller.rb",
         "app/controllers/users/sessions_controller.rb"
       ]
@@ -570,19 +648,19 @@
     },
     "Models": {
       "lines": {
-        "covered": 24,
-        "missed": 0,
+        "covered": 12,
+        "missed": 12,
         "omitted": 19,
         "total": 24,
-        "percent": 100.0,
-        "strength": 2.9166666666666665
+        "percent": 50.0,
+        "strength": 0.75
       },
       "branches": {
-        "covered": 6,
-        "missed": 0,
+        "covered": 0,
+        "missed": 6,
         "total": 6,
-        "percent": 100.0,
-        "strength": 2.0
+        "percent": 0.0,
+        "strength": 0.0
       },
       "files": [
         "app/models/application_record.rb",
@@ -1012,17 +1090,17 @@
       }
     },
     {
-      "created_at": "2026-12-18T00:17:00Z",
+      "created_at": "2026-12-18T00:18:06Z",
       "branch": "feature/auth",
-      "commit": "4a0c62960e61d6cf0f4d39bd60d4899664ad8100",
+      "commit": "e78a64502e307f5eca7e482f6ac3374f93a188b5",
       "totals": {
-        "line": 92.98,
-        "branch": 100.0
+        "line": 48.52,
+        "branch": 20.0
       },
       "groups": {
         "Controllers": {
-          "line": 100.0,
-          "branch": 100.0
+          "line": 51.28,
+          "branch": 50.0
         },
         "Helpers": {
           "line": 100.0,
@@ -1037,8 +1115,8 @@
           "branch": 100.0
         },
         "Models": {
-          "line": 100.0,
-          "branch": 100.0
+          "line": 50.0,
+          "branch": 0.0
         }
       },
       "files": {
@@ -1047,19 +1125,23 @@
           "branch": 100.0
         },
         "app/controllers/concerns/auth_json.rb": {
-          "line": 100.0,
+          "line": 85.71,
           "branch": 100.0
         },
         "app/controllers/pages_controller.rb": {
+          "line": 0.0,
+          "branch": 100.0
+        },
+        "app/controllers/users/passwords_controller.rb": {
           "line": 100.0,
           "branch": 100.0
         },
         "app/controllers/users/registrations_controller.rb": {
-          "line": 100.0,
-          "branch": 100.0
+          "line": 0.0,
+          "branch": 0.0
         },
         "app/controllers/users/sessions_controller.rb": {
-          "line": 100.0,
+          "line": 0.0,
           "branch": 100.0
         },
         "app/helpers/application_helper.rb": {
@@ -1079,8 +1161,8 @@
           "branch": 100.0
         },
         "app/models/user.rb": {
-          "line": 100.0,
-          "branch": 100.0
+          "line": 45.45,
+          "branch": 0.0
         }
       }
     }

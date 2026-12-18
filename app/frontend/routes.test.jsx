@@ -7,6 +7,8 @@ describe('AppRoutes', () => {
     ['/', 'VeggieScan'],
     ['/connexion', 'Se connecter'],
     ['/inscription', 'Créer mon compte'],
+    ['/mot-de-passe/oublie', 'Mot de passe oublié'],
+    ['/mot-de-passe/nouveau', 'Nouveau mot de passe'],
   ])('affiche la page %s', (route, title) => {
     renderWithProviders(<AppRoutes />, { route })
 
