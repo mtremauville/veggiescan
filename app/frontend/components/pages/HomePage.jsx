@@ -3,7 +3,7 @@ import { useAuth } from '../../hooks/useAuth'
 import Button from '../atoms/Button'
 
 export default function HomePage() {
-  const { user } = useAuth()
+  const { user, signOut } = useAuth()
 
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-6 p-6 text-center">
@@ -11,7 +11,10 @@ export default function HomePage() {
       <p>Scanne un produit, découvre s'il est vegan.</p>
       <Button>Scanner un produit</Button>
       {user ? (
-        <p>Connecté en tant que {user.first_name || user.email}</p>
+        <>
+          <p>Connecté en tant que {user.first_name || user.email}</p>
+          <Button onClick={signOut}>Se déconnecter</Button>
+        </>
       ) : (
         <nav aria-label="Compte" className="flex gap-6 underline">
           <Link to="/connexion">Se connecter</Link>
