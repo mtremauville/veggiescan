@@ -1,5 +1,8 @@
 import { Link, Navigate, useSearchParams } from 'react-router'
+import useFormSubmit from '../../hooks/useFormSubmit'
 import { useAuth } from '../../hooks/useAuth'
+import { fieldError } from '../../lib/formErrors'
+import Button from '../atoms/Button'
 import FieldError from '../atoms/FieldError'
 import GoogleButton from '../molecules/GoogleButton'
 import SignInForm from '../organisms/SignInForm'
@@ -24,7 +27,8 @@ function messageFrom(table, params) {
 }
 
 export default function SignInPage() {
-  const { user, signIn } = useAuth()
+  const { user, signIn, signInAsGuest } = useAuth()
+  const guest = useFormSubmit(signInAsGuest)
   const [params] = useSearchParams()
 
   if (user) return <Navigate to="/" replace />
@@ -50,6 +54,11 @@ export default function SignInPage() {
       <Link to="/mot-de-passe/oublie" className="text-center text-sm underline">
         Mot de passe oublié ?
       </Link>
+      <hr className="border-ink/20" />
+      <FieldError id="guest-error">{fieldError(guest.errors, 'base')}</FieldError>
+      <Button type="button" disabled={guest.pending} onClick={() => guest.submit()}>
+        Essayer sans compte
+      </Button>
     </AuthLayout>
   )
 }

@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { ApiError } from '../../api/client'
 import * as authApi from '../../api/auth'
 import { renderWithProviders } from '../../test/render'
 import SignInPage from './SignInPage'
@@ -41,5 +42,23 @@ describe('SignInPage', () => {
     renderWithProviders(<SignInPage />, { route: '/connexion?deblocage=ok' })
 
     expect(screen.getByRole('status')).toHaveTextContent('Compte débloqué')
+  })
+
+  it('ouvre la démo avec « Essayer sans compte »', async () => {
+    authApi.signInAsGuest.mockResolvedValue({ user: { id: 2, guest: true } })
+    renderWithProviders(<SignInPage />, { route: '/connexion' })
+
+    await userEvent.click(screen.getByRole('button', { name: 'Essayer sans compte' }))
+
+    expect(authApi.signInAsGuest).toHaveBeenCalled()
+  })
+
+  it("affiche l'erreur quand trop d'accès invités sont demandés", async () => {
+    authApi.signInAsGuest.mockRejectedValue(new ApiError(429, { error: 'Trop de tentatives, réessaie dans une minute.' }))
+    renderWithProviders(<SignInPage />, { route: '/connexion' })
+
+    await userEvent.click(screen.getByRole('button', { name: 'Essayer sans compte' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Trop de tentatives')
   })
 })
